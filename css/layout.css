@@ -1,20 +1,81 @@
 .site-header {
   position: fixed;
-  inset: 0 0 auto;
   z-index: 1000;
-  border-bottom: 1px solid transparent;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: 0;
+  background: transparent;
+  pointer-events: none;
   transition:
-    background .35s ease,
-    border-color .35s ease;
+    padding-top 0.65s var(--ease-out);
 }
-
+.nav-shell {
+  min-height: 82px;
+  display: grid;
+  grid-template-columns:
+    auto
+    1fr
+    auto;
+  align-items: center;
+  gap: 50px;
+  pointer-events: auto;
+  border:
+    1px solid transparent;
+  border-radius:
+    0;
+  background:
+    transparent;
+  box-shadow:
+    none;
+  transition:
+    width 0.7s var(--ease-out),
+    min-height 0.7s var(--ease-out),
+    padding 0.7s var(--ease-out),
+    background 0.55s ease,
+    border-color 0.55s ease,
+    border-radius 0.7s var(--ease-out),
+    box-shadow 0.55s ease;
+}
 .site-header.is-scrolled {
-  background: rgba(5,5,6,.92);
-  border-bottom-color: var(--line);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  padding-top:
+    16px;
+  background:
+    transparent;
+  border:
+    0;
 }
-
+.site-header.is-scrolled .nav-shell {
+  width:
+    min(
+      calc(100% - 48px),
+      1180px
+    );
+  min-height:
+    58px;
+  padding:
+    0 24px;
+  background:
+    rgba(230, 237, 243,
+      0.94
+    );
+  border:
+    1px solid
+    rgba(22, 27, 34,
+      0.07
+    );
+  border-radius:
+    999px;
+  box-shadow:
+    0 10px 35px
+    rgba(0, 0, 0,
+      0.14
+    );
+  -webkit-backdrop-filter:
+    blur(18px);
+  backdrop-filter:
+    blur(18px);
+}
 .nav-shell {
   min-height: 82px;
   display: grid;
@@ -22,7 +83,6 @@
   align-items: center;
   gap: 50px;
 }
-
 .brand {
   display: inline-flex;
   align-items: baseline;
@@ -32,34 +92,28 @@
   font-weight: 700;
   letter-spacing: -.04em;
 }
-
 .brand-dot { color: var(--accent); }
-
 .desktop-nav {
   display: flex;
   justify-content: center;
   gap: 34px;
 }
-
 .desktop-nav a,
 .nav-contact {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .62rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   transition: color .25s ease;
 }
-
 .desktop-nav a:hover,
 .nav-contact:hover { color: var(--text); }
-
 .nav-contact {
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
-
 .mobile-toggle {
   display: none;
   width: 42px;
@@ -68,7 +122,6 @@
   background: transparent;
   cursor: pointer;
 }
-
 .mobile-toggle span {
   display: block;
   width: 22px;
@@ -77,33 +130,28 @@
   background: var(--text);
   transition: transform .3s ease;
 }
-
 .mobile-toggle.is-open span:first-child {
   transform: translateY(3.5px) rotate(45deg);
 }
-
 .mobile-toggle.is-open span:last-child {
   transform: translateY(-3.5px) rotate(-45deg);
 }
-
 .mobile-nav {
   position: fixed;
   inset: 82px 0 auto;
   z-index: 999;
   display: none;
   padding: 24px 36px 36px;
-  background: rgba(5,5,6,.985);
+  background: rgba(22, 27, 34,.985);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-
 .mobile-nav.is-open {
   display: grid;
   gap: 4px;
 }
-
 .mobile-nav a {
   padding: 18px 0;
   color: var(--text);
@@ -112,162 +160,188 @@
   font-size: 1.35rem;
   letter-spacing: -.04em;
 }
-
 .site-footer {
   position: relative;
-
   overflow: hidden;
-
   border-top:
     1px solid
     var(--line);
-
   background:
-    #040405;
+    var(--bg);
 }
-
 .site-footer::before {
   content: "";
-
   position: absolute;
-
   left: 50%;
   top: -1px;
-
   width:
     min(
       70vw,
       900px
     );
-
   height: 1px;
-
   background:
     linear-gradient(
       90deg,
-
       transparent,
-
-      rgba(
-        168,
-        221,
-        245,
+      rgba(74, 158, 175,
         0.22
       ),
-
       transparent
     );
-
   transform:
     translateX(-50%);
-
   pointer-events: none;
 }
-
 .footer-shell {
   position: relative;
-
   min-height: 115px;
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   gap: 30px;
-
   color:
     var(--dim);
-
   font-family:
-    var(--font-mono);
-
+    var(--font-body);
   font-size:
     0.56rem;
-
   line-height:
     1.5;
-
-  letter-spacing:
-    0.09em;
-
-  text-transform:
-    uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
-
 .footer-shell > span {
   color:
     var(--dim);
 }
-
 .footer-shell a {
   position: relative;
-
   padding-bottom:
     5px;
-
   color:
     var(--text-soft);
-
   transition:
     color
     0.35s ease;
 }
-
-
 .footer-shell a::after {
   content: "";
-
   position: absolute;
-
   left: 0;
   bottom: 0;
-
   width: 100%;
   height: 1px;
-
   background:
     var(--accent);
-
   transform:
     scaleX(0);
-
   transform-origin:
     right center;
-
   transition:
     transform
     0.45s
     var(--ease-out);
 }
-
 @media (hover: hover) {
-
   .footer-shell a:hover {
     color:
       var(--accent-soft);
   }
-
-
   .footer-shell
   a:hover::after {
     transform:
       scaleX(1);
-
     transform-origin:
       left center;
   }
-
 }
-
 @media
 (prefers-reduced-motion: reduce) {
-
   .footer-shell a,
   .footer-shell a::after {
     transition:
       none !important;
   }
+}
+.brand {
+  transition:
+    color 0.45s ease;
+}
+.desktop-nav a,
+.nav-contact {
+  transition:
+    color 0.45s ease,
+    opacity 0.3s ease;
+}
+.site-header:not(.is-scrolled)
+.brand {
+  color:
+    var(--text);
+}
+.site-header:not(.is-scrolled)
+.desktop-nav a,
+.site-header:not(.is-scrolled)
+.nav-contact {
+  color:
+    rgba(230, 237, 243,
+      0.72
+    );
+}
+.site-header.is-scrolled
+.brand {
+  color:
+    var(--bg);
+}
+.site-header.is-scrolled
+.brand-dot {
+  color:
+    var(--bg);
+}
+.site-header.is-scrolled
+.desktop-nav a,
+.site-header.is-scrolled
+.nav-contact {
+  color:
+    #777777;
+  font-family:
+    var(--font-body);
+  font-size:
+    0.72rem;
+  letter-spacing:
+    0;
+  text-transform:
+    none;
+}
+.site-header.is-scrolled
+.desktop-nav a:hover,
+.site-header.is-scrolled
+.nav-contact:hover {
+  color:
+    var(--bg);
+}
 
+/* Keep navigation in the same charcoal theme before and after scroll. */
+.site-header:not(.is-scrolled) .brand, .site-header.is-scrolled .brand { color: var(--text); }
+.site-header.is-scrolled .brand-dot { color: var(--accent); }
+.site-header:not(.is-scrolled) .desktop-nav a, .site-header:not(.is-scrolled) .nav-contact,
+.site-header.is-scrolled .desktop-nav a, .site-header.is-scrolled .nav-contact { color: var(--muted); font-size: 0.8rem; letter-spacing: 0; }
+.site-header .desktop-nav a:is(:hover, :focus-visible, .is-active), .site-header .nav-contact:is(:hover, :focus-visible) { color: var(--text); }
+.site-header.is-scrolled .nav-shell { background: rgba(22, 27, 34, 0.96); border-color: var(--line-strong); }
+.mobile-nav { background: var(--surface); font-family: var(--font-body); }
+.mobile-nav a { font-family: var(--font-body); }
+.footer-shell { font-size: 0.75rem; letter-spacing: 0; }
+@media (max-width: 900px) {
+  .site-header.is-scrolled { padding-top: 0; }
+  .site-header.is-scrolled .nav-shell { width: 100%; min-height: 72px; padding-inline: 26px; border-radius: 0; }
+}
+
+/* Readable labels in both navbar states. */
+.site-header:not(.is-scrolled) .desktop-nav a,
+.site-header:not(.is-scrolled) .nav-contact,
+.site-header.is-scrolled .desktop-nav a,
+.site-header.is-scrolled .nav-contact { font-size: 0.9375rem; }
+.site-header.is-scrolled .nav-shell { min-height: 64px; border-radius: 16px; }
+@media (max-width: 900px) {
+  .site-header.is-scrolled .nav-shell { min-height: 72px; border-radius: 0; }
 }

@@ -1,4 +1,43 @@
 (() => {
+  'use strict';
+  // Replace text nodes only: no innerHTML rewrite, links and listeners stay intact.
+  const preserve = new Set(['RFM', 'PHP', 'HTML', 'HTML5', 'CSS', 'CSS3', 'PDF', 'SQL', 'API', 'UI', 'UX']);
+  const labels = {
+    'PORTFOLIO / 2026': 'Portfolio / 2026',
+    'JUNIOR WEB DEVELOPER': 'Junior Web Developer',
+    'AVAILABLE FOR OPPORTUNITIES': 'Available for opportunities',
+    '04 PROJECTS / 2025': '04 projects / 2025',
+    'CREDENTIAL ID': 'Credential ID',
+    'ISI CREDENTIAL ID': 'Isi credential ID',
+    'DIRECT MESSAGE / RFM': 'Direct message / RFM',
+    'RAYHAN FERDIANSYAH MARDANI': 'Rayhan Ferdiansyah Mardani'
+  };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  for (const node of textNodes) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest('script, style, noscript, pre, code, kbd, samp, .hero-title, .tech-logo')) continue;
+    let value = node.nodeValue;
+    if (parent.closest('a, button')) {
+      if (/^[\s↗↓↑→←]+$/.test(value) && /[↗↓↑→←]/.test(value)) {
+        // Hide only a standalone decorative span, never the actionable element.
+        if (parent.tagName === 'SPAN' && parent.getAttribute('aria-hidden') === 'true') parent.classList.add('decoration-arrow');
+      }
+      value = value.replace(/[↗↓↑→←]/g, '');
+    }
+    const trimmed = value.trim().replace(/\s+/g, ' ');
+    if (labels[trimmed]) value = value.replace(value.trim(), labels[trimmed]);
+    else if (/[A-Z]{2}/.test(trimmed) && trimmed === trimmed.toUpperCase() && !preserve.has(trimmed)) {
+      const normal = trimmed.toLowerCase().replace(/[a-z]/, c => c.toUpperCase());
+      value = value.replace(value.trim(), normal);
+    }
+    node.nodeValue = value;
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0D1117');
+})();
+
+(() => {
   "use strict";
 
   if (window.__rfmProjectDetailInitialized) {
@@ -99,49 +138,23 @@
       });
   };
 
-  const prepareRevealItem = (item) => {
-    item.style.opacity = "0";
-    item.style.transform = getStartTransform(item);
-    item.style.willChange = "opacity, transform";
-  };
-
   const initializeReveal = () => {
-    if (
-      reduceMotionQuery.matches ||
-      !("IntersectionObserver" in window) ||
-      !("animate" in Element.prototype)
-    ) {
-      revealAllImmediately();
-      return;
-    }
-
-    revealItems.forEach(prepareRevealItem);
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (first, second) =>
-              first.boundingClientRect.top -
-              second.boundingClientRect.top
-          );
-
-        visibleEntries.forEach((entry, index) => {
-          observer?.unobserve(entry.target);
-          animateRevealItem(entry.target, Math.min(index * 55, 220));
-        });
-      },
-      {
-        root: null,
-        rootMargin: "0px 0px -8% 0px",
-        threshold: 0.08
+    const pending = new Set(revealItems.filter(item => item.getBoundingClientRect().top >= innerHeight));
+    revealItems.filter(item => !pending.has(item)).forEach(revealImmediately);
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      for (const item of pending) {
+        const box = item.getBoundingClientRect();
+        if (box.top >= innerHeight * 0.95 || box.bottom <= 0) continue;
+        pending.delete(item);
+        if (reduceMotionQuery.matches || !item.animate) revealImmediately(item);
+        else animateRevealItem(item);
       }
-    );
-
-    revealItems.forEach((item) => {
-      observer.observe(item);
-    });
+    };
+    window.addEventListener('scroll', () => {
+      if (pending.size && !frame) frame = requestAnimationFrame(check);
+    }, { passive: true });
   };
 
   const createLightbox = () => {

@@ -1,586 +1,86 @@
 (() => {
-  const header =
-    document.getElementById(
-      "siteHeader"
-    );
-
-
-  const mobileToggle =
-    document.getElementById(
-      "mobileToggle"
-    );
-
-
-  const mobileNav =
-    document.getElementById(
-      "mobileNav"
-    );
-
-
-  const year =
-    document.getElementById(
-      "year"
-    );
-
-
-  const reducedMotion =
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-
-  const desktopMedia =
-    window.matchMedia(
-      "(min-width: 901px)"
-    );
-
-  if (year) {
-
-    year.textContent =
-      new Date()
-        .getFullYear();
-
-  }
-
-  let headerTicking =
-    false;
-
-
-  const updateHeader =
-    () => {
-
-      headerTicking =
-        false;
-
-
-      if (!header) {
-        return;
+  'use strict';
+  // Replace text nodes only: no innerHTML rewrite, links and listeners stay intact.
+  const preserve = new Set(['RFM', 'PHP', 'HTML', 'HTML5', 'CSS', 'CSS3', 'PDF', 'SQL', 'API', 'UI', 'UX']);
+  const labels = {
+    'PORTFOLIO / 2026': 'Portfolio / 2026',
+    'JUNIOR WEB DEVELOPER': 'Junior Web Developer',
+    'AVAILABLE FOR OPPORTUNITIES': 'Available for opportunities',
+    '04 PROJECTS / 2025': '04 projects / 2025',
+    'CREDENTIAL ID': 'Credential ID',
+    'ISI CREDENTIAL ID': 'Isi credential ID',
+    'DIRECT MESSAGE / RFM': 'Direct message / RFM',
+    'RAYHAN FERDIANSYAH MARDANI': 'Rayhan Ferdiansyah Mardani'
+  };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  for (const node of textNodes) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest('script, style, noscript, pre, code, kbd, samp, .hero-title, .tech-logo')) continue;
+    let value = node.nodeValue;
+    if (parent.closest('a, button')) {
+      if (/^[\s↗↓↑→←]+$/.test(value) && /[↗↓↑→←]/.test(value)) {
+        // Hide only a standalone decorative span, never the actionable element.
+        if (parent.tagName === 'SPAN' && parent.getAttribute('aria-hidden') === 'true') parent.classList.add('decoration-arrow');
       }
-
-
-      header.classList.toggle(
-
-        "is-scrolled",
-
-        window.scrollY >
-          24
-
-      );
-
-    };
-
-
-  const requestHeaderUpdate =
-    () => {
-
-      if (
-        headerTicking
-      ) {
-        return;
-      }
-
-
-      headerTicking =
-        true;
-
-
-      requestAnimationFrame(
-        updateHeader
-      );
-
-    };
-
-
-  updateHeader();
-
-
-  window.addEventListener(
-
-    "scroll",
-
-    requestHeaderUpdate,
-
-    {
-      passive:
-        true,
+      value = value.replace(/[↗↓↑→←]/g, '');
     }
-
-  );
-
-  if (
-    mobileToggle &&
-    mobileNav
-  ) {
-
-    mobileNav.setAttribute(
-      "role",
-      "navigation"
-    );
-
-
-    mobileNav.setAttribute(
-      "aria-label",
-      "Navigasi mobile"
-    );
-
-    mobileNav.hidden =
-      true;
-
-
-    const navLinks =
-
-      Array.from(
-
-        mobileNav.querySelectorAll(
-          "a"
-        )
-
-      );
-
-
-    const isMenuOpen =
-      () => {
-
-        return (
-          mobileToggle.getAttribute(
-            "aria-expanded"
-          ) ===
-          "true"
-        );
-
-      };
-
-    const openMenu =
-      () => {
-
-        mobileNav.hidden =
-          false;
-
-
-        mobileToggle.classList.add(
-          "is-open"
-        );
-
-
-        mobileNav.classList.add(
-          "is-open"
-        );
-
-
-        mobileToggle.setAttribute(
-          "aria-expanded",
-          "true"
-        );
-
-
-        mobileToggle.setAttribute(
-          "aria-label",
-          "Tutup navigasi"
-        );
-
-
-        document.body.classList.add(
-          "menu-open"
-        );
-
-        requestAnimationFrame(
-          () => {
-
-            navLinks[0]
-              ?.focus();
-
-          }
-        );
-
-      };
-
-    const closeMenu =
-      ({
-        restoreFocus =
-          false,
-      } = {}) => {
-
-        mobileToggle.classList.remove(
-          "is-open"
-        );
-
-
-        mobileNav.classList.remove(
-          "is-open"
-        );
-
-
-        mobileToggle.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
-
-        mobileToggle.setAttribute(
-          "aria-label",
-          "Buka navigasi"
-        );
-
-
-        document.body.classList.remove(
-          "menu-open"
-        );
-
-
-        mobileNav.hidden =
-          true;
-
-
-        if (
-          restoreFocus
-        ) {
-
-          mobileToggle.focus();
-
-        }
-
-      };
-
-    mobileToggle.addEventListener(
-
-      "click",
-
-      () => {
-
-        if (
-          isMenuOpen()
-        ) {
-
-          closeMenu({
-            restoreFocus:
-              true,
-          });
-
-        }
-
-        else {
-
-          openMenu();
-
-        }
-
-      }
-
-    );
-
-    navLinks.forEach(
-      (link) => {
-
-        link.addEventListener(
-
-          "click",
-
-          () => {
-
-            closeMenu();
-
-          }
-
-        );
-
-      }
-    );
-
-    document.addEventListener(
-
-      "keydown",
-
-      (event) => {
-
-        if (
-          !isMenuOpen()
-        ) {
-          return;
-        }
-
-        if (
-          event.key ===
-          "Escape"
-        ) {
-
-          event.preventDefault();
-
-
-          closeMenu({
-            restoreFocus:
-              true,
-          });
-
-
-          return;
-
-        }
-
-        if (
-          event.key !==
-          "Tab"
-        ) {
-          return;
-        }
-
-
-        const focusable = [
-
-          mobileToggle,
-
-          ...navLinks,
-
-        ].filter(
-          (element) => {
-
-            return (
-              !element.hidden &&
-              element.offsetParent !==
-                null
-            );
-
-          }
-        );
-
-
-        if (
-          !focusable.length
-        ) {
-          return;
-        }
-
-
-        const first =
-          focusable[0];
-
-
-        const last =
-          focusable[
-            focusable.length -
-            1
-          ];
-
-
-        if (
-
-          event.shiftKey &&
-
-          document.activeElement ===
-            first
-
-        ) {
-
-          event.preventDefault();
-
-          last.focus();
-
-        }
-
-        else if (
-
-          !event.shiftKey &&
-
-          document.activeElement ===
-            last
-
-        ) {
-
-          event.preventDefault();
-
-          first.focus();
-
-        }
-
-      }
-
-    );
-
-    const handleDesktopChange =
-      (event) => {
-
-        if (
-          !event.matches
-        ) {
-          return;
-        }
-
-
-        if (
-          isMenuOpen()
-        ) {
-
-          closeMenu();
-
-        }
-
-      };
-
-
-    desktopMedia.addEventListener?.(
-
-      "change",
-
-      handleDesktopChange
-
-    );
-
+    const trimmed = value.trim().replace(/\s+/g, ' ');
+    if (labels[trimmed]) value = value.replace(value.trim(), labels[trimmed]);
+    else if (/[A-Z]{2}/.test(trimmed) && trimmed === trimmed.toUpperCase() && !preserve.has(trimmed)) {
+      const normal = trimmed.toLowerCase().replace(/[a-z]/, c => c.toUpperCase());
+      value = value.replace(value.trim(), normal);
+    }
+    node.nodeValue = value;
   }
-
-
-  const finePointer =
-    window.matchMedia(
-      "(pointer: fine)"
-    ).matches;
-
-  if (
-    finePointer &&
-    !reducedMotion
-  ) {
-
-    document
-      .querySelectorAll(
-        ".magnetic"
-      )
-      .forEach(
-        (item) => {
-
-          let frame =
-            null;
-
-
-          let nextX =
-            0;
-
-
-          let nextY =
-            0;
-
-
-          const render =
-            () => {
-
-              frame =
-                null;
-
-
-              item.style.transform =
-                `translate(${nextX}px, ${nextY}px)`;
-
-            };
-
-
-          const onPointerMove =
-            (event) => {
-
-              const rect =
-                item.getBoundingClientRect();
-
-
-              const x =
-
-                event.clientX -
-
-                rect.left -
-
-                rect.width /
-                2;
-
-
-              const y =
-
-                event.clientY -
-
-                rect.top -
-
-                rect.height /
-                2;
-
-
-              nextX =
-                x *
-                0.05;
-
-
-              nextY =
-                y *
-                0.08;
-
-
-              if (
-                frame !==
-                null
-              ) {
-                return;
-              }
-
-
-              frame =
-                requestAnimationFrame(
-                  render
-                );
-
-            };
-
-
-          const reset =
-            () => {
-
-              if (
-                frame !==
-                null
-              ) {
-
-                cancelAnimationFrame(
-                  frame
-                );
-
-
-                frame =
-                  null;
-
-              }
-
-
-              item.style.transform =
-                "";
-
-            };
-
-
-          item.addEventListener(
-
-            "pointermove",
-
-            onPointerMove,
-
-            {
-              passive:
-                true,
-            }
-
-          );
-
-
-          item.addEventListener(
-
-            "pointerleave",
-
-            reset
-
-          );
-
-
-          item.addEventListener(
-
-            "blur",
-
-            reset
-
-          );
-
-        }
-      );
-
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0D1117');
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+  const header = document.getElementById('siteHeader');
+  const toggle = document.getElementById('mobileToggle');
+  const menu = document.getElementById('mobileNav');
+  const navLinks = [...document.querySelectorAll('.desktop-nav a, .mobile-nav a, .nav-contact')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  let frame = 0;
+  function updateScroll() {
+    frame = 0;
+    header?.classList.toggle('is-scrolled', scrollY > 24);
+    let current = '';
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= innerHeight * 0.45) current = section.id;
+    }
+    navLinks.forEach(link => {
+      const active = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    });
   }
-
+  window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(updateScroll); }, { passive: true });
+  updateScroll();
+  if (!toggle || !menu) return;
+  menu.hidden = true;
+  menu.setAttribute('role', 'navigation');
+  menu.setAttribute('aria-label', 'Navigasi mobile');
+  const links = [...menu.querySelectorAll('a')];
+  function setOpen(open, restoreFocus = false) {
+    menu.hidden = !open;
+    menu.classList.toggle('is-open', open);
+    toggle.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+    document.body.classList.toggle('menu-open', open);
+    if (open) links[0]?.focus(); else if (restoreFocus) toggle.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(menu.hidden, !menu.hidden));
+  links.forEach(link => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', event => {
+    if (menu.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); setOpen(false, true); }
+    if (event.key !== 'Tab') return;
+    const first = toggle, last = links[links.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  matchMedia('(min-width: 901px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
 })();

@@ -5,19 +5,18 @@
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(circle at 14% 22%, rgba(168, 221, 245, 0.05), transparent 27%),
-    radial-gradient(circle at 84% 70%, rgba(168, 221, 245, 0.025), transparent 29%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.008), transparent 24%),
+    radial-gradient(circle at 14% 22%, rgba(74, 158, 175, 0.05), transparent 27%),
+    radial-gradient(circle at 84% 70%, rgba(74, 158, 175, 0.025), transparent 29%),
+    linear-gradient(180deg, rgba(230, 237, 243, 0.008), transparent 24%),
     var(--bg);
 }
-
 .skills::before {
   content: "STACK";
   position: absolute;
   z-index: 0;
   left: clamp(24px, 3vw, 64px);
   bottom: clamp(24px, 2.8vw, 52px);
-  color: rgba(255, 255, 255, 0.013);
+  color: rgba(230, 237, 243, 0.013);
   font-family: var(--font-display);
   font-size: clamp(10rem, 19vw, 22rem);
   font-weight: 600;
@@ -27,7 +26,6 @@
   pointer-events: none;
   user-select: none;
 }
-
 .skills::after {
   content: "";
   position: absolute;
@@ -37,16 +35,14 @@
   width: clamp(240px, 25vw, 430px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 221, 245, 0.07), rgba(90, 184, 220, 0.018) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(74, 158, 175, 0.07), rgba(74, 158, 175, 0.018) 48%, transparent 72%);
   filter: blur(18px);
   pointer-events: none;
 }
-
 .skills > .shell {
   position: relative;
   z-index: 3;
 }
-
 .skills-header {
   margin-top: clamp(60px, 7.5vw, 100px);
   display: grid;
@@ -54,11 +50,9 @@
   gap: clamp(55px, 8vw, 125px);
   align-items: start;
 }
-
 .skills-header .eyebrow {
   padding-top: 14px;
 }
-
 .skills-header h2 {
   max-width: 1050px;
   margin: 0;
@@ -69,7 +63,6 @@
   line-height: 0.84;
   letter-spacing: -0.085em;
 }
-
 .tech-marquee {
   --marquee-gap: clamp(40px, 5.2vw, 88px);
   --marquee-duration: 82s;
@@ -79,10 +72,9 @@
   margin-top: clamp(88px, 9vw, 132px);
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.008);
+  background: rgba(230, 237, 243, 0.008);
   overflow: hidden;
 }
-
 .tech-marquee::before,
 .tech-marquee::after {
   content: "";
@@ -93,29 +85,24 @@
   width: clamp(35px, 5vw, 95px);
   pointer-events: none;
 }
-
 .tech-marquee::before {
   left: 0;
-  background: linear-gradient(90deg, var(--bg), rgba(5, 5, 6, 0));
+  background: linear-gradient(90deg, var(--bg), rgba(22, 27, 34, 0));
 }
-
 .tech-marquee::after {
   right: 0;
-  background: linear-gradient(270deg, var(--bg), rgba(5, 5, 6, 0));
+  background: linear-gradient(270deg, var(--bg), rgba(22, 27, 34, 0));
 }
-
 .tech-marquee__viewport {
   width: 100%;
   overflow: hidden;
 }
-
 .tech-marquee__track {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: tech-marquee-scroll var(--marquee-duration) linear infinite;
+  animation: none;
 }
-
 .tech-marquee__group {
   flex: none;
   display: flex;
@@ -124,7 +111,6 @@
   min-width: max-content;
   padding: clamp(35px, 3.4vw, 52px) var(--marquee-gap) clamp(36px, 3.5vw, 54px) 0;
 }
-
 .tech-logo {
   flex: 0 0 auto;
   min-width: clamp(145px, 13vw, 208px);
@@ -140,7 +126,6 @@
     color 0.28s ease,
     transform 0.4s var(--ease-out);
 }
-
 .tech-logo img {
   display: block;
   width: clamp(30px, 2.5vw, 42px);
@@ -152,11 +137,9 @@
   pointer-events: none;
   user-select: none;
 }
-
 .tech-logo--github img {
   filter: invert(1) saturate(0) brightness(1.35);
 }
-
 .tech-logo__name {
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.25vw, 1.42rem);
@@ -165,40 +148,25 @@
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
-
 @media (hover: hover) {
   .tech-marquee:hover .tech-logo {
     opacity: 0.22;
     filter: grayscale(1) saturate(0.2);
   }
-
   .tech-marquee:hover .tech-logo:hover {
     color: var(--text);
     opacity: 1;
     filter: none;
     transform: translateY(-2px);
   }
-
   .tech-marquee:hover .tech-logo:hover img {
     transform: scale(1.06);
     filter: saturate(1.05) brightness(1.08);
   }
-
   .tech-marquee:hover .tech-logo--github:hover img {
     filter: invert(1) saturate(0) brightness(1.7);
   }
 }
-
-@keyframes tech-marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 @media (min-width: 701px) and (max-width: 1024px) {
   .skills::before {
     left: clamp(20px, 4vw, 44px);
@@ -206,37 +174,30 @@
     font-size: clamp(8rem, 18vw, 12rem);
     letter-spacing: -0.075em;
   }
-
   .tech-marquee {
     --marquee-gap: clamp(34px, 5vw, 58px);
     --marquee-duration: 68s;
   }
-
   .tech-logo {
     min-width: 150px;
   }
 }
-
 @media (max-width: 900px) {
   .skills-header {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-
   .skills-header .eyebrow {
     padding-top: 0;
   }
-
   .skills-header h2 {
     max-width: 760px;
   }
 }
-
 @media (min-width: 431px) and (max-width: 700px) {
   .skills {
     padding: 105px 0 100px;
   }
-
   .skills::before {
     left: 50%;
     right: auto;
@@ -246,37 +207,30 @@
     line-height: 0.82;
     letter-spacing: -0.06em;
   }
-
   .skills-header {
     margin-top: 50px;
   }
-
   .skills-header h2 {
     font-size: clamp(3.8rem, 16vw, 5.8rem);
     line-height: 0.86;
   }
-
   .tech-marquee {
     --marquee-gap: 30px;
     --marquee-duration: 52s;
     margin-top: 72px;
   }
-
   .tech-marquee__group {
     padding-top: 30px;
     padding-bottom: 31px;
   }
-
   .tech-logo {
     min-width: 135px;
   }
 }
-
 @media (max-width: 430px) {
   .skills {
     padding: 95px 0 90px;
   }
-
   .skills::before {
     left: 50%;
     right: auto;
@@ -286,126 +240,67 @@
     line-height: 0.82;
     letter-spacing: -0.06em;
   }
-
   .skills-header {
     margin-top: 45px;
     gap: 17px;
   }
-
   .skills-header h2 {
     font-size: clamp(3.2rem, 15vw, 4.3rem);
     line-height: 0.87;
   }
-
   .tech-marquee {
     --marquee-gap: 22px;
     --marquee-duration: 44s;
     margin-top: 62px;
   }
-
   .tech-marquee::before,
   .tech-marquee::after {
     width: 25px;
   }
-
   .tech-marquee__group {
     padding: 25px 22px 26px 0;
   }
-
   .tech-logo {
     min-width: 118px;
     gap: 9px;
   }
-
   .tech-logo img {
     width: 29px;
     height: 29px;
   }
-
   .tech-logo__name {
     font-size: 0.96rem;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .tech-marquee__viewport {
     overflow-x: auto;
     scrollbar-width: none;
   }
-
   .tech-marquee__viewport::-webkit-scrollbar {
     display: none;
   }
-
   .tech-marquee__track {
-    animation: none !important;
+    animation: none;
   }
-
   .tech-marquee__group[aria-hidden="true"] {
     display: none;
   }
-
   .tech-logo,
   .tech-logo img {
     transition: none !important;
   }
 }
 
-body.dna-experience .skills {
-  transition: background 0.9s ease;
-}
-
-body[data-dna-scene="skills-entry"] .skills {
-  background:
-    radial-gradient(circle at 35% 45%, rgba(88, 176, 211, 0.045), transparent 34%),
-    var(--bg);
-}
-
-body[data-dna-scene="skills-focus"] .skills {
-  background:
-    radial-gradient(circle at 50% 48%, rgba(105, 201, 236, 0.075), transparent 38%),
-    radial-gradient(circle at 75% 62%, rgba(67, 129, 153, 0.035), transparent 31%),
-    var(--bg);
-}
-
-body.dna-experience .skills::before {
-  transition: opacity 0.75s ease;
-}
-
-body[data-dna-scene="skills-focus"] .skills::before {
-  opacity: 1;
-}
-
-body.dna-experience .skills-header h2 {
-  transition: text-shadow 0.75s ease;
-}
-
-body[data-dna-scene="skills-focus"] .skills-header h2 {
-  text-shadow: 0 0 55px rgba(168, 221, 245, 0.035);
-}
-
-body[data-dna-scene="skills-exit"] .skills {
-  background:
-    radial-gradient(circle at 67% 54%, rgba(83, 163, 194, 0.045), transparent 32%),
-    var(--bg);
-}
-
-@media (max-width: 700px) {
-  body[data-dna-scene="skills-focus"] .skills {
-    background:
-      radial-gradient(circle at 58% 46%, rgba(105, 201, 236, 0.045), transparent 42%),
-      var(--bg);
-  }
-
-  body[data-dna-scene="skills-focus"] .skills-header h2 {
-    text-shadow: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.dna-experience .skills,
-  body.dna-experience .skills::before,
-  body.dna-experience .skills-header h2 {
-    transition: none !important;
-  }
-}
+/* Every skill remains visible; no looping marquee and no duplicate row. */
+.skills { background: var(--surface); }
+.skills::before, .skills::after, .tech-marquee::before, .tech-marquee::after { display: none; }
+.tech-marquee { margin-top: 64px; }
+.tech-marquee__viewport { overflow: visible; }
+.tech-marquee__track { width: 100%; display: block; animation: none; transform: none; will-change: auto; }
+.tech-marquee__group { width: 100%; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; padding: 36px 0; }
+.tech-marquee__group[aria-hidden="true"] { display: none; }
+.tech-logo { min-width: 0; justify-content: flex-start; }
+.tech-marquee:hover .tech-logo { opacity: 1; filter: none; }
+@media (max-width: 900px) { .tech-marquee__group { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .tech-marquee__group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; } }

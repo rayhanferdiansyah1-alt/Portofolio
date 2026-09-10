@@ -191,6 +191,12 @@
     };
   };
 
+  const updateViewportHeight = () => {
+    // Match content, including responsive line wrapping and font loading.
+    const height = Math.ceil(Math.max(...slides.map(slide => slide.offsetHeight)));
+    if (height > 0) viewport.style.minHeight = `${height + 12}px`;
+  };
+
   const renderSlides = (dragOffset = 0) => {
     const layout = getLayout();
 
@@ -248,6 +254,7 @@
   };
 
   const announceActiveSlide = () => {
+    updateViewportHeight();
     const activeSlide = slides[activeIndex];
     const number = String(activeIndex + 1).padStart(2, "0");
     const title = getSlideTitle(activeSlide);
@@ -666,6 +673,7 @@
       requestAnimationFrame(() => {
         resizeFrame = null;
         renderSlides();
+        updateViewportHeight();
       });
   };
 
@@ -677,6 +685,11 @@
     },
   );
 
+  if ('ResizeObserver' in window) {
+    const contentObserver = new ResizeObserver(updateViewportHeight);
+    slides.forEach(slide => contentObserver.observe(slide));
+  }
+  document.fonts?.ready.then(updateViewportHeight);
   renderSlides();
   announceActiveSlide();
 })();
