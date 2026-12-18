@@ -1,27 +1,44 @@
 :root {
-  color-scheme: dark;
-  --bg: #0D1117;
-  --bg-soft: #161B22;
-  --surface: #161B22;
-  --surface-2: #161B22;
-  --text: #E6EDF3;
-  --text-soft: #E6EDF3;
-  --muted: #8B949E;
-  --dim: #8B949E;
-  --accent: #4A9EAF;
-  --accent-soft: #4A9EAF;
-  --accent-deep: #4A9EAF;
-  --status: #58A6FF;
-  --line: rgba(139, 148, 158, 0.16);
-  --line-strong: rgba(139, 148, 158, 0.28);
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f5f6f8;
+  --bg-soft: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+
+  /* Ink */
+  --text: #101828;
+  --text-soft: #1d2939;
+  --muted: #475467;
+  --dim: #667085;
+
+  /* Accent */
+  --accent: #0f766e;
+  --accent-soft: #115e59;
+  --accent-deep: #134e4a;
+  --status: #12805c;
+  --warning: #b45309;
+  --warning-soft: #fff7ed;
+  --danger: #b42318;
+
+  /* Lines */
+  --line: rgba(16, 24, 40, 0.1);
+  --line-strong: rgba(16, 24, 40, 0.18);
+
+  /* Type */
   --font-display: "Manrope", sans-serif;
   --font-body: "DM Sans", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
   --shell: 1440px;
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 28px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-soft: 0 24px 64px rgba(0, 0, 0, 0.18);
-  --shadow-deep: 0 40px 100px rgba(0, 0, 0, 0.28);
+
+  /* Shadows tuned for light surfaces */
+  --shadow-soft: 0 18px 40px rgba(16, 24, 40, 0.08);
+  --shadow-deep: 0 32px 80px rgba(16, 24, 40, 0.12);
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 32px rgba(16, 24, 40, 0.06);
 }

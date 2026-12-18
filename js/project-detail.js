@@ -34,7 +34,40 @@
     }
     node.nodeValue = value;
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0D1117');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f5f6f8');
+
+  // Hide images that fail to load so missing assets never show a broken icon.
+  const markMissingImage = (image) => {
+    if (!image.complete || image.naturalWidth > 0) return;
+    image.dataset.missing = 'true';
+    image.setAttribute('aria-hidden', 'true');
+    image.closest('.project-shot-media, .case-gallery__media')?.classList.add('media-missing');
+  };
+  document.querySelectorAll('img').forEach((image) => {
+    image.addEventListener('error', () => markMissingImage(image));
+    image.addEventListener('load', () => {
+      if (image.naturalWidth === 0) return;
+      delete image.dataset.missing;
+      image.removeAttribute('aria-hidden');
+      image.closest('.media-missing')?.classList.remove('media-missing');
+    });
+    if (image.complete) markMissingImage(image);
+  });
+
+  // Scroll progress bar for case study pages.
+  const progressBar = document.querySelector('.scroll-progress');
+  if (progressBar) {
+    let progressFrame = 0;
+    const updateProgress = () => {
+      progressFrame = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+    };
+    window.addEventListener('scroll', () => {
+      if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+    }, { passive: true });
+    updateProgress();
+  }
 })();
 
 (() => {
@@ -264,7 +297,33 @@
     let pointerStartX = null;
     let pointerStartY = null;
 
+    const figure = image.closest(".case-lightbox__figure");
+
     const isOpen = () => lightbox.hasAttribute("open");
+
+    const setImageState = (state) => {
+      if (state === "missing") {
+        image.dataset.missing = "true";
+        image.setAttribute("aria-hidden", "true");
+        figure?.classList.add("media-missing");
+      } else {
+        delete image.dataset.missing;
+        image.removeAttribute("aria-hidden");
+        figure?.classList.remove("media-missing");
+      }
+
+      if (state !== "loading") {
+        image.style.opacity = "1";
+      }
+    };
+
+    image.addEventListener("load", () => {
+      setImageState(image.naturalWidth > 0 ? "loaded" : "missing");
+    });
+
+    image.addEventListener("error", () => {
+      setImageState("missing");
+    });
 
     const normalizeIndex = (index) => {
       const total = galleryItems.length;
@@ -323,23 +382,14 @@
 
       image.style.opacity = "0";
       image.alt = itemData.alt;
-
-      const revealImage = () => {
-        image.style.opacity = "1";
-      };
-
-      image.addEventListener("load", revealImage, {
-        once: true
-      });
-
-      image.addEventListener("error", revealImage, {
-        once: true
-      });
+      setImageState("loading");
 
       image.src = itemData.source;
 
       if (image.complete) {
-        revealImage();
+        setImageState(
+          image.naturalWidth > 0 ? "loaded" : "missing"
+        );
       }
 
       preloadAdjacentImages();

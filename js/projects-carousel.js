@@ -16,6 +16,9 @@
   const currentLabel = carousel.querySelector("[data-carousel-current]");
   const totalLabel = carousel.querySelector("[data-carousel-total]");
   const liveRegion = carousel.querySelector("[data-carousel-live]");
+  const dots = Array.from(
+    carousel.querySelectorAll("[data-carousel-dot]"),
+  );
 
   if (!viewport || slides.length < 2 || !previousButton || !nextButton) {
     return;
@@ -267,6 +270,18 @@
       liveRegion.textContent =
         `Proyek ${activeIndex + 1} dari ${total}: ${title}`;
     }
+
+    dots.forEach((dot, index) => {
+      const isActive = index === activeIndex;
+
+      dot.classList.toggle("is-active", isActive);
+
+      if (isActive) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
 
     window.dispatchEvent(
       new CustomEvent("rfm:project-change", {
@@ -613,6 +628,23 @@
     "click",
     goToNext,
   );
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const index = Number(dot.dataset.carouselDot);
+
+      if (!Number.isInteger(index) || index < 0 || index >= total) {
+        return;
+      }
+
+      if (index === activeIndex) {
+        return;
+      }
+
+      lastDirection = resolveDirection(index);
+      goTo(index);
+    });
+  });
 
   carousel.addEventListener(
     "keydown",

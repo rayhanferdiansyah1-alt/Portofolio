@@ -8,17 +8,17 @@
   background:
     radial-gradient(
       circle at 18% 28%,
-      rgba(74, 158, 175, 0.045),
+      rgba(15, 118, 110, 0.045),
       transparent 27%
     ),
     radial-gradient(
       circle at 84% 76%,
-      rgba(230, 237, 243, 0.018),
+      rgba(16, 24, 40, 0.018),
       transparent 28%
     ),
     linear-gradient(
       180deg,
-      rgba(230, 237, 243, 0.008),
+      rgba(16, 24, 40, 0.008),
       transparent 28%
     ),
     var(--bg);
@@ -29,7 +29,7 @@
   z-index: 0;
   top: clamp(72px, 7vw, 116px);
   right: clamp(24px, 3vw, 64px);
-  color: rgba(230, 237, 243, 0.011);
+  color: rgba(16, 24, 40, 0.011);
   font-family: var(--font-display);
   font-size: clamp(8.5rem, 16vw, 18rem);
   font-weight: 600;
@@ -76,7 +76,7 @@
     linear-gradient(
       90deg,
       var(--accent),
-      rgba(74, 158, 175, 0.16),
+      rgba(15, 118, 110, 0.16),
       transparent
     );
   opacity: 0.72;
@@ -84,7 +84,7 @@
 .certifications-intro {
   max-width: 470px;
   padding-left: clamp(24px, 3vw, 42px);
-  border-left: 1px solid rgba(74, 158, 175, 0.18);
+  border-left: 1px solid rgba(15, 118, 110, 0.18);
   color: var(--muted);
   font-family: var(--font-body);
   font-size: clamp(0.95rem, 1.1vw, 1.08rem);
@@ -109,17 +109,14 @@
   overflow: hidden;
   isolation: isolate;
   contain: paint;
-  border: 1px solid rgba(230, 237, 243, 0.1);
+  border: 1px solid rgba(16, 24, 40, 0.1);
   border-radius: clamp(12px, 1.3vw, 18px);
-  background:
-    linear-gradient(
-      145deg,
-      rgba(22, 27, 34, 0.92),
-      rgba(22, 27, 34, 0.84)
-    );
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   transition:
     transform 0.65s var(--ease-out),
-    border-color 0.45s ease;
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
 }
 .certification-card:nth-child(1) {
   --light-x: 16%;
@@ -144,8 +141,8 @@
   background:
     radial-gradient(
       circle at var(--light-x) var(--light-y),
-      rgba(74, 158, 175, 0.15),
-      rgba(74, 158, 175, 0.045) 27%,
+      rgba(15, 118, 110, 0.15),
+      rgba(15, 118, 110, 0.045) 27%,
       transparent 60%
     );
   opacity: 0.58;
@@ -167,7 +164,7 @@
     linear-gradient(
       90deg,
       transparent,
-      rgba(74, 158, 175, 0.8),
+      rgba(15, 118, 110, 0.8),
       transparent
     );
   opacity: 0.72;
@@ -224,7 +221,7 @@
   padding-top: clamp(28px, 3vw, 42px);
   display: grid;
   gap: 24px;
-  border-top: 1px solid rgba(230, 237, 243, 0.075);
+  border-top: 1px solid rgba(16, 24, 40, 0.075);
 }
 .certification-card__credential {
   display: grid;
@@ -270,7 +267,8 @@
   .certification-card:hover,
   .certification-card:focus-within {
     transform: translateY(-6px);
-    border-color: rgba(74, 158, 175, 0.28);
+    border-color: rgba(15, 118, 110, 0.3);
+    box-shadow: 0 18px 40px rgba(16, 24, 40, 0.1);
   }
   .certification-card:hover::before,
   .certification-card:focus-within::before {
@@ -311,7 +309,7 @@
     max-width: 620px;
     padding-top: 24px;
     padding-left: 0;
-    border-top: 1px solid rgba(74, 158, 175, 0.16);
+    border-top: 1px solid rgba(15, 118, 110, 0.16);
     border-left: 0;
   }
   .certifications-grid {
@@ -367,7 +365,7 @@
     max-width: 520px;
     padding-top: 22px;
     padding-left: 0;
-    border-top: 1px solid rgba(74, 158, 175, 0.16);
+    border-top: 1px solid rgba(15, 118, 110, 0.16);
     border-left: 0;
     font-size: 0.92rem;
     line-height: 1.75;

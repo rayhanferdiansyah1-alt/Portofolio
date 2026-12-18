@@ -28,7 +28,7 @@
 .hero-line { display: block; width: max-content; max-width: 100%; }
 .hero-line:nth-child(2) { margin-left: 4vw; }
 .hero-line:nth-child(3) { margin-left: 14vw; }
-.hero-line-outline { color: transparent; -webkit-text-stroke: 1px rgba(230, 237, 243, 0.75); }
+.hero-line-outline { color: transparent; -webkit-text-stroke: 1px rgba(16, 24, 40, 0.75); }
 .hero-intro { position: relative; max-width: 490px; margin-top: 36px; }
 .hero-intro::before { content: ""; display: block; width: 42px; height: 1px; margin-bottom: 18px; background: var(--accent); }
 .hero-intro p { color: var(--muted); font-size: 1rem; line-height: 1.8; }
