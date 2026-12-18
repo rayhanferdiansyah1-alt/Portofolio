@@ -43,14 +43,14 @@
   aspect-ratio: 1;
   top: -34vw;
   right: -22vw;
-  background: radial-gradient(circle, rgba(74, 158, 175, 0.11) 0%, rgba(74, 158, 175, 0.035) 38%, transparent 70%);
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.11) 0%, rgba(15, 118, 110, 0.035) 38%, transparent 70%);
 }
 .case-ambient--two {
   width: min(52vw, 760px);
   aspect-ratio: 1;
   left: -30vw;
   top: 52vh;
-  background: radial-gradient(circle, rgba(74, 158, 175, 0.065) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.065) 0%, transparent 70%);
 }
 .case-header {
   position: sticky;
@@ -58,7 +58,7 @@
   top: 0;
   min-height: 88px;
   border-bottom: 1px solid var(--line);
-  background: rgba(22, 27, 34, 0.96);
+  background: rgba(255, 255, 255, 0.96);
 }
 .case-header__inner {
   min-height: 88px;
@@ -156,7 +156,7 @@
 .case-title span {
   display: block;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(230, 237, 243, 0.42);
+  -webkit-text-stroke: 1px rgba(16, 24, 40, 0.42);
 }
 .case-lead {
   max-width: 780px;
@@ -232,10 +232,10 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(74, 158, 175, 0.14);
+  border: 1px solid rgba(15, 118, 110, 0.14);
   border-radius: 18px;
   background: var(--bg);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 14px 36px rgba(16, 24, 40, 0.08);
   transition: transform 320ms var(--ease-out), border-color 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
 }
 .case-gallery__card::before {
@@ -260,7 +260,7 @@
   height: 210px;
   border-radius: 50%;
   content: "";
-  background: radial-gradient(circle, rgba(74, 158, 175, 0.11), transparent 68%);
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.11), transparent 68%);
   pointer-events: none;
 }
 .case-gallery__media {
@@ -272,7 +272,7 @@
   place-items: center;
   padding: 9px;
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(circle at 50% 18%, rgba(74, 158, 175, 0.065), transparent 56%), var(--bg);
+  background: radial-gradient(circle at 50% 18%, rgba(15, 118, 110, 0.065), transparent 56%), var(--bg);
 }
 .case-gallery__media img {
   width: 100%;
@@ -290,7 +290,7 @@
   align-items: center;
   gap: 13px;
   padding: 18px 20px;
-  background: rgba(22, 27, 34, 0.98);
+  background: rgba(255, 255, 255, 0.98);
 }
 .case-gallery__meta > span:first-child {
   color: var(--accent);
@@ -333,14 +333,14 @@
   display: none;
 }
 .case-lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(16, 24, 40, 0.72);
 }
 .case-lightbox__panel {
   width: 100%;
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  background: radial-gradient(circle at 50% 35%, rgba(74, 158, 175, 0.075), transparent 46%), var(--bg);
+  background: radial-gradient(circle at 50% 35%, rgba(15, 118, 110, 0.075), transparent 46%), var(--bg);
 }
 .case-lightbox__header {
   position: sticky;
@@ -353,7 +353,7 @@
   gap: 28px;
   padding: 18px clamp(22px, 4vw, 64px);
   border-bottom: 1px solid var(--line);
-  background: rgba(22, 27, 34, 0.98);
+  background: rgba(255, 255, 255, 0.98);
 }
 .case-lightbox__heading {
   min-width: 0;
@@ -410,16 +410,37 @@
   display: grid;
   place-items: center;
 }
+.case-lightbox__figure.media-missing {
+  position: relative;
+  width: 100%;
+  min-height: min(56dvh, 540px);
+  border: 1px dashed rgba(15, 118, 110, 0.3);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(15, 118, 110, 0.09), transparent 58%),
+    linear-gradient(180deg, var(--surface), var(--surface-2));
+}
+.case-lightbox__figure.media-missing::after {
+  content: "Preview segera hadir";
+  padding: 16px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+}
 .case-lightbox__image {
   width: auto;
   max-width: 100%;
   height: auto;
   max-height: calc(100dvh - 235px);
   object-fit: contain;
-  border: 1px solid rgba(74, 158, 175, 0.16);
+  border: 1px solid rgba(15, 118, 110, 0.16);
   border-radius: 12px;
   background: var(--bg);
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 60px rgba(16, 24, 40, 0.2);
 }
 .case-lightbox__nav {
   width: 54px;
@@ -529,7 +550,7 @@
   min-height: 260px;
   position: relative;
   padding: clamp(27px, 3vw, 42px);
-  background: rgba(22, 27, 34, 0.98);
+  background: rgba(255, 255, 255, 0.98);
 }
 .case-feature::before {
   position: absolute;
@@ -595,7 +616,7 @@
 .case-role-list > li {
   min-height: 220px;
   padding: 28px 24px;
-  background: rgba(22, 27, 34, 0.98);
+  background: rgba(255, 255, 255, 0.98);
 }
 .case-role-list strong {
   display: block;
@@ -622,7 +643,7 @@
   min-height: 225px;
   padding: clamp(26px, 3vw, 40px);
   border: 1px solid var(--line);
-  background: rgba(22, 27, 34, 0.92);
+  background: rgba(255, 255, 255, 0.92);
 }
 .case-rule-grid span {
   color: var(--accent);
@@ -657,9 +678,9 @@
   align-items: center;
   justify-content: center;
   padding: 12px 21px;
-  border: 1px solid rgba(74, 158, 175, 0.19);
+  border: 1px solid rgba(15, 118, 110, 0.19);
   border-radius: 999px;
-  background: rgba(22, 27, 34, 0.84);
+  background: rgba(255, 255, 255, 0.84);
   color: var(--text-soft);
   font-family: var(--font-body);
   font-size: 0.65rem;
@@ -669,7 +690,7 @@
 .case-closing {
   padding-block: clamp(100px, 12vw, 180px) clamp(72px, 8vw, 116px);
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(74, 158, 175, 0.035), transparent 48%);
+  background: linear-gradient(180deg, rgba(15, 118, 110, 0.035), transparent 48%);
 }
 .case-next {
   display: grid;
@@ -756,8 +777,8 @@
 @media (hover: hover) and (pointer: fine) {
   .case-gallery__card:hover {
     transform: translateY(-6px);
-    border-color: rgba(74, 158, 175, 0.34);
-    box-shadow: 0 32px 88px rgba(0, 0, 0, 0.38), 0 0 34px rgba(74, 158, 175, 0.055);
+    border-color: rgba(15, 118, 110, 0.34);
+    box-shadow: 0 20px 52px rgba(16, 24, 40, 0.14), 0 0 34px rgba(15, 118, 110, 0.06);
   }
   .case-gallery__card:hover::before {
     width: 100%;
@@ -789,13 +810,13 @@
     width: 100%;
   }
   .case-next:hover {
-    border-color: rgba(74, 158, 175, 0.38);
+    border-color: rgba(15, 118, 110, 0.38);
   }
   .case-next:hover > span:last-child {
     transform: translate(5px, -5px);
   }
   .case-closing__bottom a:hover {
-    border-color: rgba(74, 158, 175, 0.42);
+    border-color: rgba(15, 118, 110, 0.42);
     background: var(--accent);
     color: var(--bg);
   }

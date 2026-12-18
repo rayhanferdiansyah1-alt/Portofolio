@@ -56,20 +56,18 @@
   padding:
     0 24px;
   background:
-    rgba(230, 237, 243,
-      0.94
+    rgba(255, 255, 255,
+      0.92
     );
   border:
     1px solid
-    rgba(22, 27, 34,
-      0.07
-    );
+    var(--line);
   border-radius:
     999px;
   box-shadow:
-    0 10px 35px
-    rgba(0, 0, 0,
-      0.14
+    0 10px 30px
+    rgba(16, 24, 40,
+      0.08
     );
   -webkit-backdrop-filter:
     blur(18px);
@@ -142,7 +140,7 @@
   z-index: 999;
   display: none;
   padding: 24px 36px 36px;
-  background: rgba(22, 27, 34,.985);
+  background: rgba(255, 255, 255,.985);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   -webkit-backdrop-filter: none;
@@ -184,7 +182,7 @@
     linear-gradient(
       90deg,
       transparent,
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.22
       ),
       transparent
@@ -284,7 +282,7 @@
 .site-header:not(.is-scrolled)
 .nav-contact {
   color:
-    rgba(230, 237, 243,
+    rgba(16, 24, 40,
       0.72
     );
 }
@@ -303,7 +301,7 @@
 .site-header.is-scrolled
 .nav-contact {
   color:
-    #777777;
+    #475467;
   font-family:
     var(--font-body);
   font-size:
@@ -318,16 +316,16 @@
 .site-header.is-scrolled
 .nav-contact:hover {
   color:
-    var(--bg);
+    var(--text);
 }
 
-/* Keep navigation in the same charcoal theme before and after scroll. */
+/* Keep navigation on the same light theme before and after scroll. */
 .site-header:not(.is-scrolled) .brand, .site-header.is-scrolled .brand { color: var(--text); }
 .site-header.is-scrolled .brand-dot { color: var(--accent); }
 .site-header:not(.is-scrolled) .desktop-nav a, .site-header:not(.is-scrolled) .nav-contact,
 .site-header.is-scrolled .desktop-nav a, .site-header.is-scrolled .nav-contact { color: var(--muted); font-size: 0.8rem; letter-spacing: 0; }
 .site-header .desktop-nav a:is(:hover, :focus-visible, .is-active), .site-header .nav-contact:is(:hover, :focus-visible) { color: var(--text); }
-.site-header.is-scrolled .nav-shell { background: rgba(22, 27, 34, 0.96); border-color: var(--line-strong); }
+.site-header.is-scrolled .nav-shell { background: rgba(255, 255, 255, 0.96); border-color: var(--line-strong); }
 .mobile-nav { background: var(--surface); font-family: var(--font-body); }
 .mobile-nav a { font-family: var(--font-body); }
 .footer-shell { font-size: 0.75rem; letter-spacing: 0; }
@@ -345,3 +343,5 @@
 @media (max-width: 900px) {
   .site-header.is-scrolled .nav-shell { min-height: 72px; border-radius: 0; }
 }
+
+.mobile-nav a.is-active { color: var(--accent); }

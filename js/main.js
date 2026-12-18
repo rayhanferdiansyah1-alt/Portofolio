@@ -1,5 +1,22 @@
 (() => {
   'use strict';
+  // Hide images that fail to load so missing assets never show a broken icon.
+  const markMissingImage = (image) => {
+    if (!image.complete || image.naturalWidth > 0) return;
+    image.dataset.missing = 'true';
+    image.setAttribute('aria-hidden', 'true');
+    image.closest('.project-shot-media, .case-gallery__media')?.classList.add('media-missing');
+  };
+  document.querySelectorAll('img').forEach((image) => {
+    image.addEventListener('error', () => markMissingImage(image));
+    image.addEventListener('load', () => {
+      if (image.naturalWidth === 0) return;
+      delete image.dataset.missing;
+      image.removeAttribute('aria-hidden');
+      image.closest('.media-missing')?.classList.remove('media-missing');
+    });
+    if (image.complete) markMissingImage(image);
+  });
   // Replace text nodes only: no innerHTML rewrite, links and listeners stay intact.
   const preserve = new Set(['RFM', 'PHP', 'HTML', 'HTML5', 'CSS', 'CSS3', 'PDF', 'SQL', 'API', 'UI', 'UX']);
   const labels = {
@@ -17,7 +34,7 @@
   while (walker.nextNode()) textNodes.push(walker.currentNode);
   for (const node of textNodes) {
     const parent = node.parentElement;
-    if (!parent || parent.closest('script, style, noscript, pre, code, kbd, samp, .hero-title, .tech-logo')) continue;
+    if (!parent || parent.closest('script, style, noscript, pre, code, kbd, samp, .hero-title, .tech-logo, .standup')) continue;
     let value = node.nodeValue;
     if (parent.closest('a, button')) {
       if (/^[\s↗↓↑→←]+$/.test(value) && /[↗↓↑→←]/.test(value)) {
@@ -34,9 +51,10 @@
     }
     node.nodeValue = value;
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0D1117');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f5f6f8');
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+  const progressBar = document.querySelector('.scroll-progress');
   const header = document.getElementById('siteHeader');
   const toggle = document.getElementById('mobileToggle');
   const menu = document.getElementById('mobileNav');
@@ -46,6 +64,10 @@
   function updateScroll() {
     frame = 0;
     header?.classList.toggle('is-scrolled', scrollY > 24);
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+    }
     let current = '';
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= innerHeight * 0.45) current = section.id;

@@ -14,12 +14,12 @@
   background:
     radial-gradient(
       circle at 78% 24%,
-      rgba(74, 158, 175, 0.085),
+      rgba(15, 118, 110, 0.085),
       transparent 25%
     ),
     radial-gradient(
       circle at 35% 82%,
-      rgba(230, 237, 243, 0.02),
+      rgba(16, 24, 40, 0.02),
       transparent 28%
     ),
     linear-gradient(
@@ -35,7 +35,7 @@
   left: clamp(24px, 3vw, 64px);
   right: auto;
   bottom: clamp(32px, 3vw, 64px);
-  color: rgba(230, 237, 243, 0.012);
+  color: rgba(16, 24, 40, 0.012);
   font-family: var(--font-display);
   font-size: clamp(8rem, 14vw, 16rem);
   font-weight: 600;
@@ -77,21 +77,21 @@
   top: 10%;
   border:
     1px solid
-    rgba(74, 158, 175,
+    rgba(15, 118, 110,
       0.065
     );
   border-radius: 50%;
   box-shadow:
     0 0 0 80px
-      rgba(230, 237, 243,
+      rgba(16, 24, 40,
         0.006
       ),
     0 0 0 160px
-      rgba(230, 237, 243,
+      rgba(16, 24, 40,
         0.003
       ),
     0 0 160px
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.045
       );
   pointer-events: none;
@@ -136,7 +136,7 @@ span:last-child::before {
     0
     0
     18px
-    rgba(74, 158, 175,
+    rgba(15, 118, 110,
       0.45
     );
   transform:
@@ -167,7 +167,7 @@ span:last-child::before {
   background:
     radial-gradient(
       circle,
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.055
       ),
       transparent 68%
@@ -236,7 +236,7 @@ span:last-child::before {
     linear-gradient(
       90deg,
       var(--accent),
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.18
       ),
       transparent
@@ -297,10 +297,10 @@ span:last-child::before {
   background:
     linear-gradient(
       90deg,
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.06
       ),
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.012
       )
       45%,
@@ -331,7 +331,7 @@ span:last-child::before {
     linear-gradient(
       90deg,
       var(--accent),
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.18
       ),
       transparent
@@ -443,7 +443,7 @@ span:last-child::before {
     color:
       var(--accent-soft);
     border-color:
-      rgba(74, 158, 175,
+      rgba(15, 118, 110,
         0.28
       );
   }
@@ -789,9 +789,9 @@ and (max-width: 700px) {
   flex: 0 0 44px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(230, 237, 243, 0.13);
+  border: 1px solid rgba(16, 24, 40, 0.13);
   border-radius: 50%;
-  background: rgba(230, 237, 243, 0.018);
+  background: rgba(16, 24, 40, 0.018);
   color: var(--accent);
   transition:
     color 0.35s ease,
@@ -835,11 +835,11 @@ and (max-width: 700px) {
   }
   .contact-social:hover .contact-social__icon {
     color: var(--accent-soft);
-    border-color: rgba(74, 158, 175, 0.34);
-    background: rgba(74, 158, 175, 0.055);
+    border-color: rgba(15, 118, 110, 0.34);
+    background: rgba(15, 118, 110, 0.055);
     transform: translateY(-4px);
     box-shadow:
-      0 12px 34px rgba(74, 158, 175, 0.1);
+      0 12px 34px rgba(15, 118, 110, 0.1);
   }
 }
 .contact-modal {
@@ -851,17 +851,17 @@ and (max-width: 700px) {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 1px solid rgba(74, 158, 175, 0.18);
+  border: 1px solid rgba(15, 118, 110, 0.18);
   border-radius: 22px;
   background: var(--bg);
   color: var(--text);
   box-shadow:
-    0 40px 120px rgba(0, 0, 0, 0.68),
-    0 0 80px rgba(74, 158, 175, 0.045);
+    0 28px 80px rgba(16, 24, 40, 0.22),
+    0 0 70px rgba(15, 118, 110, 0.05);
   scrollbar-width: thin;
   scrollbar-color:
-    rgba(74, 158, 175, 0.3)
-    rgba(230, 237, 243, 0.035);
+    rgba(15, 118, 110, 0.3)
+    rgba(16, 24, 40, 0.035);
   opacity: 0;
   transform:
     translateY(18px)
@@ -871,7 +871,7 @@ and (max-width: 700px) {
     transform 0.48s var(--ease-out);
 }
 .contact-modal::backdrop {
-  background: rgba(22, 27, 34, 0.84);
+  background: rgba(16, 24, 40, 0.48);
   opacity: 0;
   transition:
     opacity 0.32s ease;
@@ -909,18 +909,18 @@ and (max-width: 700px) {
   background:
     radial-gradient(
       circle at 12% 15%,
-      rgba(74, 158, 175, 0.085),
+      rgba(15, 118, 110, 0.085),
       transparent 30%
     ),
     radial-gradient(
       circle at 90% 82%,
-      rgba(74, 158, 175, 0.04),
+      rgba(15, 118, 110, 0.04),
       transparent 32%
     ),
     linear-gradient(
       145deg,
-      rgba(22, 27, 34, 0.98),
-      rgba(22, 27, 34, 0.98)
+      rgba(255, 255, 255, 0.98),
+      rgba(255, 255, 255, 0.98)
     );
 }
 .contact-modal__panel::before {
@@ -929,7 +929,7 @@ and (max-width: 700px) {
   z-index: -1;
   left: -2%;
   bottom: -3%;
-  color: rgba(230, 237, 243, 0.012);
+  color: rgba(16, 24, 40, 0.012);
   font-family: var(--font-display);
   font-size: clamp(7rem, 15vw, 13rem);
   font-weight: 600;
@@ -950,9 +950,9 @@ and (max-width: 700px) {
   display: grid;
   place-items: center;
   appearance: none;
-  border: 1px solid rgba(230, 237, 243, 0.13);
+  border: 1px solid rgba(16, 24, 40, 0.13);
   border-radius: 50%;
-  background: rgba(230, 237, 243, 0.025);
+  background: rgba(16, 24, 40, 0.025);
   color: var(--text-soft);
   cursor: pointer;
   transition:
@@ -975,8 +975,8 @@ and (max-width: 700px) {
 @media (hover: hover) and (pointer: fine) {
   .contact-modal__close:hover {
     color: var(--accent-soft);
-    border-color: rgba(74, 158, 175, 0.32);
-    background: rgba(74, 158, 175, 0.055);
+    border-color: rgba(15, 118, 110, 0.32);
+    background: rgba(15, 118, 110, 0.055);
     transform: rotate(90deg);
   }
 }
@@ -1043,9 +1043,9 @@ and (max-width: 700px) {
 .contact-form__field textarea {
   width: 100%;
   appearance: none;
-  border: 1px solid rgba(230, 237, 243, 0.11);
+  border: 1px solid rgba(16, 24, 40, 0.11);
   border-radius: 10px;
-  background: rgba(230, 237, 243, 0.025);
+  background: rgba(16, 24, 40, 0.025);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -1068,19 +1068,19 @@ and (max-width: 700px) {
 }
 .contact-form__field input::placeholder,
 .contact-form__field textarea::placeholder {
-  color: rgba(151, 155, 164, 0.58);
+  color: rgba(102, 112, 133, 0.58);
   opacity: 1;
 }
 .contact-form__field input:focus,
 .contact-form__field textarea:focus {
-  border-color: rgba(74, 158, 175, 0.52);
-  background: rgba(74, 158, 175, 0.035);
+  border-color: rgba(15, 118, 110, 0.52);
+  background: rgba(15, 118, 110, 0.035);
   box-shadow:
-    0 0 0 3px rgba(74, 158, 175, 0.045);
+    0 0 0 3px rgba(15, 118, 110, 0.045);
 }
 .contact-form__field input:user-invalid,
 .contact-form__field textarea:user-invalid {
-  border-color: rgba(255, 126, 126, 0.5);
+  border-color: rgba(220, 38, 38, 0.5);
 }
 .contact-form__bottom {
   min-height: 54px;
@@ -1105,7 +1105,7 @@ and (max-width: 700px) {
   color: var(--accent);
 }
 .contact-form__status[data-state="error"] {
-  color: #ff9898;
+  color: #b42318;
 }
 .contact-form__submit {
   min-width: 190px;
@@ -1116,10 +1116,10 @@ and (max-width: 700px) {
   justify-content: space-between;
   gap: 24px;
   appearance: none;
-  border: 1px solid rgba(74, 158, 175, 0.24);
+  border: 1px solid var(--accent);
   border-radius: 10px;
-  background: rgba(74, 158, 175, 0.035);
-  color: var(--text);
+  background: var(--accent);
+  color: #ffffff;
   font-family: var(--font-body);
   font-size: 0.62rem;
   font-weight: 400;
@@ -1133,7 +1133,7 @@ and (max-width: 700px) {
     opacity 0.35s ease;
 }
 .contact-form__submit span:last-child {
-  color: var(--accent);
+  color: #ffffff;
   font-size: 1rem;
   transition:
     transform 0.45s var(--ease-out);
@@ -1149,9 +1149,9 @@ and (max-width: 700px) {
 }
 @media (hover: hover) and (pointer: fine) {
   .contact-form__submit:hover {
-    color: var(--accent-soft);
-    border-color: rgba(74, 158, 175, 0.48);
-    background: rgba(74, 158, 175, 0.075);
+    color: #ffffff;
+    border-color: var(--accent-soft);
+    background: var(--accent-soft);
   }
   .contact-form__submit:hover span:last-child {
     transform: translate(3px, -3px);
@@ -1217,9 +1217,9 @@ body.contact-modal-open {
     flex-direction: column;
     justify-content: center;
     gap: 11px;
-    border: 1px solid rgba(230, 237, 243, 0.075);
+    border: 1px solid rgba(16, 24, 40, 0.075);
     border-radius: 12px;
-    background: rgba(230, 237, 243, 0.012);
+    background: rgba(16, 24, 40, 0.012);
     font-size: 0.7rem;
     text-align: center;
   }

@@ -7,15 +7,15 @@
   background:
     radial-gradient(
       circle at 82% 30%,
-      rgba(74, 158, 175, 0.055),
+      rgba(15, 118, 110, 0.055),
       transparent 28%
     ),
     radial-gradient(
       circle at 13% 78%,
-      rgba(230, 237, 243, 0.018),
+      rgba(16, 24, 40, 0.018),
       transparent 27%
     ),
-    linear-gradient(180deg, rgba(230, 237, 243, 0.009), transparent 28%),
+    linear-gradient(180deg, rgba(16, 24, 40, 0.009), transparent 28%),
     var(--bg);
 }
 .education::before {
@@ -24,7 +24,7 @@
   z-index: 0;
   right: clamp(24px, 3vw, 64px);
   bottom: clamp(32px, 3vw, 64px);
-  color: rgba(230, 237, 243, 0.014);
+  color: rgba(16, 24, 40, 0.014);
   font-family: var(--font-display);
   font-size: clamp(10rem, 19vw, 22rem);
   font-weight: 600;
@@ -63,8 +63,8 @@
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(74, 158, 175, 0.18),
-    rgba(74, 158, 175, 0.04),
+    rgba(15, 118, 110, 0.18),
+    rgba(15, 118, 110, 0.04),
     transparent
   );
   pointer-events: none;
@@ -105,7 +105,7 @@
   background: linear-gradient(
     90deg,
     var(--accent),
-    rgba(74, 158, 175, 0.15),
+    rgba(15, 118, 110, 0.15),
     transparent
   );
   opacity: 0.7;
@@ -131,8 +131,8 @@
   inset: 0;
   background: radial-gradient(
     circle at 80% 40%,
-    rgba(74, 158, 175, 0.07),
-    rgba(74, 158, 175, 0.018) 32%,
+    rgba(15, 118, 110, 0.07),
+    rgba(15, 118, 110, 0.018) 32%,
     transparent 66%
   );
   opacity: 0;
@@ -154,7 +154,7 @@
   background: linear-gradient(
     90deg,
     var(--accent),
-    rgba(74, 158, 175, 0.18),
+    rgba(15, 118, 110, 0.18),
     transparent
   );
   transition: width 0.85s var(--ease-out);
@@ -178,7 +178,7 @@
   position: absolute;
   left: 0;
   top: 32px;
-  color: rgba(230, 237, 243, 0.018);
+  color: rgba(16, 24, 40, 0.018);
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 5vw, 5.5rem);
   font-weight: 600;
@@ -240,7 +240,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--dim);
-  background: rgba(230, 237, 243, 0.008);
+  background: rgba(16, 24, 40, 0.008);
   font-family: var(--font-body);
   font-size: 0.5rem;
   letter-spacing: 0.01em;
@@ -252,8 +252,8 @@
 }
 @media (hover: hover) {
   .education-card:hover {
-    border-top-color: rgba(74, 158, 175, 0.2);
-    border-bottom-color: rgba(74, 158, 175, 0.12);
+    border-top-color: rgba(15, 118, 110, 0.2);
+    border-bottom-color: rgba(15, 118, 110, 0.12);
   }
   .education-card:hover::before {
     opacity: 1;
@@ -264,7 +264,7 @@
   }
   .education-card:hover .education-year {
     color: var(--accent-soft);
-    text-shadow: 0 0 22px rgba(74, 158, 175, 0.22);
+    text-shadow: 0 0 22px rgba(15, 118, 110, 0.22);
   }
   .education-card:hover .education-degree::before {
     width: 30px;
@@ -275,8 +275,8 @@
   }
   .education-tags span:hover {
     color: var(--accent-soft);
-    border-color: rgba(74, 158, 175, 0.26);
-    background: rgba(74, 158, 175, 0.035);
+    border-color: rgba(15, 118, 110, 0.26);
+    background: rgba(15, 118, 110, 0.035);
   }
 }
 @media (max-width: 900px) {

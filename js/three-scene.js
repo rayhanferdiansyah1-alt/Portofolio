@@ -35,7 +35,7 @@
   const pointer = { x: -10000, y: -10000 };
   let width = 0, height = 0, nodes = [], edges = [];
   let frame = 0, last = 0, elapsed = 0, visible = false, suspended = false;
-  let accent = '#4A9EAF';
+  let accent = '#0f766e';
   const active = () => visible && !document.hidden && !suspended;
   const moving = () => CONFIG.idleMotion && !motion.matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -48,7 +48,7 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4A9EAF';
+    accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0f766e';
     let seed = CONFIG.seed >>> 0;
     const random = () => { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; };
     const fixed = CONFIG.nodePositions;
